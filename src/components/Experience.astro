@@ -1,0 +1,65 @@
+---
+import ExperienceEducation from "./ExperienceEducation.tsx";
+import logo from "../images/logo.png";
+import catholic from "../images/catholic.jpg";
+// Experience and Education data
+const workExperience = [
+  {
+    id: 1,
+    company: "SUINFI",
+
+    role: "Front-End Developer",
+    logo: logo.src,
+    period: "Mayo 2024 – March 2025",
+    location: "San Juan, Argentina · Remote",
+    achievements: [
+      "Built fully responsive user interfaces using React and Tailwind CSS, improving mobile usability and consistency across devices.",
+      "Implemented reusable and scalable component structures, reducing development time on new features.",
+      "Integrated RESTful APIs using Axios and managed global state with Zustand, enhancing data handling and reducing UI bugs.",
+      "Identified and resolved issues during development, decreasing deployment errors.",
+      "Converted Figma designs into pixel-perfect interfaces while maintaining brand and accessibility standards.",
+      "Documented workflows and components using GitHub.",
+      "Collaborated in a Scrum environment to improve communication and delivery cycles.",
+    ],
+  },
+  {
+    id: 2,
+    company: "VideoJobs - Freelancer",
+    role: "Full Stack Developer",
+    period: "November 2025 - Present",
+    location: "USA Client · Remote",
+    achievements: [
+      "Contractor–Provider Marketplace (In development) — React, TS, React Query, Axios, Tailwind, ShadCN, MySQL/Prisma (backend team).",
+      "Built front-end features including provider profiles, onboarding flows, data fetching, and UI state management.",
+      "Integrated REST APIs with Axios and React Query, ensuring efficient communication with Express and MySQL.",
+      "Used custom hooks, global state (useContext), debounced inputs, and reusable UI patterns to improve performance.",
+      "Collaborated with developers, defining endpoints, routes, and data models to align front-end and back-end integration.",
+      "Implemented debugging and troubleshooting patterns to improve UI consistency.",
+    ],
+  },
+];
+
+const education = [
+  {
+    id: 1,
+    logo: catholic.src,
+    institution: "Universidad Católica de Cuyo",
+    degree: "Technical Degree in Software Development",
+    period: "March 2022 – October 2025",
+    location: "San Juan, Argentina",
+    achievements: [
+      "Thesis: E-commerce Platform Chelitas — Full Stack Application built with React, TypeScript, Tailwind, Node.js, Express, MongoDB, Prisma, and MercadoPago (Payment gateway).",
+      "Developed UI for product browsing, cart logic, REST API consumption, checkout flow, and payment integration.",
+      "Built and consumed REST endpoints connecting front-end React with Node.js/Express backend.",
+      "Implemented Axios, data fetching, authentication, and user flows.",
+      "Worked with MongoDB schemas and structures, including controllers, routes, and services.",
+    ],
+  },
+];
+---
+
+<ExperienceEducation
+  workExperience={workExperience}
+  education={education}
+  client:load
+/>

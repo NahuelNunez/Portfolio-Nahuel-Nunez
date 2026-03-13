@@ -1,0 +1,22 @@
+---
+import Layout from "../layout/Layout.astro";
+import Header from "../components/Header.astro";
+
+import "../styles/global.css";
+import About from "../components/About.astro";
+import Experience from "../components/Experience.astro";
+import Projects from "../components/Projects.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout title="Nahuel Nunez Portfolio.">
+  <main class="mx-auto w-full max-w-7xl px-4 sm:px-8 md:px-16 lg:px-25 m-0">
+    <Header />
+    <About />
+    <Experience />
+    <Projects />
+    <Contact />
+  </main>
+  <Footer />
+</Layout>

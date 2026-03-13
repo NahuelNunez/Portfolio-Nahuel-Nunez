@@ -1,0 +1,126 @@
+---
+import Image from "astro/components/Image.astro";
+
+import photo1 from "/src/images/photo1.jpeg";
+---
+
+<div
+  id="home"
+  class="w-full flex flex-col-reverse sm:flex-row justify-between items-center max-w-7xl py-16 gap-10"
+>
+  <div class="space-y-4">
+    <h1 class="text-[48px]">Hi Nahuel here. 👋</h1>
+    <p>
+      25yo software developer born in United States 🇺🇸 and raised in Argentina
+      🇦🇷.
+    </p>
+    <p class="max-w-sm">
+      Full-Stack developer by profession who loves building digital solutions
+      that blend creativity, functionality, and clean user experiences.
+    </p>
+    <div class="flex items-center gap-2">
+      <p>Avaliable to build new projects</p>
+      <svg
+        class="animate-bounce"
+        xmlns="http://www.w3.org/2000/svg"
+        width="1.5em"
+        height="1.5em"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        ><path
+          fill="currentColor"
+          d="M11 4v12.175l-5.6-5.6L4 12l8 8l8-8l-1.4-1.425l-5.6 5.6V4z"
+        ></path></svg
+      >
+    </div>
+
+    <!-- Social Links -->
+    <div class="mt-6">
+      <ul class="flex items-center space-x-4">
+        <li>
+          <a
+            href="https://www.linkedin.com/in/nahuel-nunez7/"
+            target="_blank"
+            aria-label="LinkedIn profile"
+            class="text-gray-500 dark:hover:text-white hover:text-slate-900 transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="2em"
+              height="2em"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              ><g
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                ><path
+                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2a2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6M2 9h4v12H2z"
+                ></path><circle cx="4" cy="4" r="2"></circle></g
+              ></svg
+            >
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://github.com/NahuelNunez"
+            target="_blank"
+            aria-label="GitHub profile"
+            class="text-gray-500 dark:hover:text-white hover:text-slate-900 transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="2em"
+              height="2em"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              ><g
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="1.5"
+                ><path
+                  d="M3.5 15.668q.675.081 1 .618c.326.537 1.537 2.526 2.913 2.526H9.5m5.672-3.513q.823 1.078.823 1.936V21m-5.625-5.609q-.87.954-.869 1.813V21"
+                ></path><path
+                  d="M15.172 15.299c1.202-.25 2.293-.682 3.14-1.316c1.448-1.084 2.188-2.758 2.188-4.411c0-1.16-.44-2.243-1.204-3.16c-.425-.511.819-3.872-.286-3.359c-1.105.514-2.725 1.198-3.574.947c-.909-.268-1.9-.416-2.936-.416c-.9 0-1.766.111-2.574.317c-1.174.298-2.296-.363-3.426-.848c-1.13-.484-.513 3.008-.849 3.422C4.921 7.38 4.5 8.44 4.5 9.572c0 1.653.895 3.327 2.343 4.41c.965.722 2.174 1.183 3.527 1.41"
+                ></path></g
+              ></svg
+            >
+          </a>
+        </li>
+        <a
+          href="/resume.pdf"
+          target="_blank"
+          class="border dark:border-[#1F2937] border-gray-300 cursor-pointer transition-all rounded-lg flex justify-center items-center gap-2 p-2 dark:hover:bg-[#1F2937] hover:bg-gray-300"
+          >Resume <svg
+            class="text-black dark:text-white"
+            xmlns="http://www.w3.org/2000/svg"
+            width="1.5em"
+            height="1.5em"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            ><path
+              fill="currentColor"
+              d="m12 16l-5-5l1.4-1.45l2.6 2.6V4h2v8.15l2.6-2.6L17 11zm-6 4q-.825 0-1.412-.587T4 18v-3h2v3h12v-3h2v3q0 .825-.587 1.413T18 20z"
+            ></path></svg
+          ></a
+        >
+      </ul>
+    </div>
+  </div>
+
+  <!-- Slider main container -->
+  <div class="shadow-2xl">
+    <Image
+      src={photo1}
+      alt="Nahuel Nunez"
+      width={240}
+      height={280}
+      loading="eager"
+      class="w-60 h-70 object-cover rounded-lg"
+    />
+  </div>
+</div>

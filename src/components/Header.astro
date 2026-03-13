@@ -1,0 +1,190 @@
+<header
+  class="sticky top-0 z-50 mx-auto flex w-full h-15 dark:bg-[#030712]/50 bg-white/80 text-white justify-between backdrop-blur-2xl"
+>
+  <div
+    class="flex w-full justify-between items-center px-4 sm:px-8 md:px-16 lg:px-25"
+  >
+    <!-- Desktop nav -->
+    <ul class="hidden sm:flex justify-center items-center gap-5">
+      <li>
+        <a
+          class="text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+          href="#home">Home</a
+        >
+      </li>
+      <li>
+        <a
+          class="text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+          href="#experience">Experience</a
+        >
+      </li>
+      <li>
+        <a
+          class="text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+          href="#projects">Projects</a
+        >
+      </li>
+      <li>
+        <a
+          class="text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+          href="#contact">Contact me</a
+        >
+      </li>
+    </ul>
+
+    <!-- Mobile hamburger -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      class="sm:hidden cursor-pointer rounded-lg p-2 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1F2937]"
+    >
+      <svg
+        id="icon-menu"
+        xmlns="http://www.w3.org/2000/svg"
+        width="1.5em"
+        height="1.5em"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"
+        ></path>
+      </svg>
+      <svg
+        id="icon-close"
+        class="hidden"
+        xmlns="http://www.w3.org/2000/svg"
+        width="1.5em"
+        height="1.5em"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path
+          fill="currentColor"
+          d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59L7.11 5.7A1 1 0 0 0 5.7 7.11L10.59 12L5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4z"
+        ></path>
+      </svg>
+    </button>
+
+    <div class="flex items-center gap-2">
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Toggle theme"
+        class="cursor-pointer rounded-lg py-2 px-2 text-slate-700 transition-colors hover:bg-slate-200 dark:text-yellow-400 dark:hover:bg-[#1F2937]"
+      >
+        <svg
+          class="block dark:hidden"
+          xmlns="http://www.w3.org/2000/svg"
+          width="1.2em"
+          height="1.2em"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M21 12.79A9 9 0 1 1 11.21 3A7 7 0 0 0 21 12.79z"
+            fill="currentColor"></path>
+        </svg>
+        <svg
+          class="hidden dark:block"
+          xmlns="http://www.w3.org/2000/svg"
+          width="1.2em"
+          height="1.2em"
+          viewBox="0 0 24 24"
+          ><path
+            d="M6.995 12c0 2.761 2.246 5.007 5.007 5.007s5.007-2.246 5.007-5.007s-2.246-5.007-5.007-5.007S6.995 9.239 6.995 12zM11 19h2v3h-2zm0-17h2v3h-2zm-9 9h3v2H2zm17 0h3v2h-3zM5.637 19.778l-1.414-1.414l2.121-2.121l1.414 1.414zM16.242 6.344l2.122-2.122l1.414 1.414l-2.122 2.122zM6.344 7.759L4.223 5.637l1.415-1.414l2.12 2.122zm13.434 10.605l-1.414 1.414l-2.122-2.122l1.414-1.414z"
+            fill="currentColor"></path></svg
+        ></button
+      >
+    </div>
+  </div>
+
+  <!-- Mobile dropdown menu -->
+  <nav
+    id="mobile-menu"
+    class="hidden sm:hidden absolute top-15 left-0 w-full dark:bg-[#030712] bg-white border-b border-gray-200 dark:border-[#1F2937] flex flex-col px-6 py-4 gap-4"
+  >
+    <a
+      class="text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
+      href="#home">Home</a
+    >
+    <a
+      class="text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
+      href="#experience">Experience</a
+    >
+    <a
+      class="text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
+      href="#projects">Projects</a
+    >
+    <a
+      class="text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
+      href="#contact">Contact me</a
+    >
+  </nav>
+</header>
+<script>
+  // Mobile menu
+  const menuToggle = document.getElementById("mobile-menu-toggle");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const iconMenu = document.getElementById("icon-menu");
+  const iconClose = document.getElementById("icon-close");
+
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = !mobileMenu?.classList.contains("hidden");
+    mobileMenu?.classList.toggle("hidden", isOpen);
+    iconMenu?.classList.toggle("hidden", !isOpen);
+    iconClose?.classList.toggle("hidden", isOpen);
+    menuToggle.setAttribute("aria-expanded", String(!isOpen));
+  });
+
+  // Close mobile menu when a link is clicked
+  mobileMenu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileMenu.classList.add("hidden");
+      iconMenu?.classList.remove("hidden");
+      iconClose?.classList.add("hidden");
+      menuToggle?.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  // Theme toggle
+  const button = document.getElementById("theme-toggle");
+  const root = document.documentElement;
+
+  const syncButtonState = (isDark: any) => {
+    if (button instanceof HTMLButtonElement) {
+      button.setAttribute("aria-pressed", String(isDark));
+    }
+  };
+
+  const applyTheme = (theme: any) => {
+    const isDark = theme === "dark";
+
+    // Disable all transitions while switching theme to prevent visible delay
+    const style = document.createElement("style");
+    style.textContent =
+      "*, *::before, *::after { transition: none !important; }";
+    document.head.appendChild(style);
+
+    root.classList.toggle("dark", isDark);
+    localStorage.setItem("theme", theme);
+    syncButtonState(isDark);
+
+    // Re-enable transitions on next frame after the repaint
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.head.removeChild(style);
+      });
+    });
+  };
+
+  syncButtonState(root.classList.contains("dark"));
+
+  if (button instanceof HTMLButtonElement) {
+    button.addEventListener("click", () => {
+      const nextTheme = root.classList.contains("dark") ? "light" : "dark";
+
+      applyTheme(nextTheme);
+    });
+  }
+</script>

@@ -1,0 +1,73 @@
+<section
+  id="contact"
+  class="w-full max-w-7xl py-16 flex flex-col items-center text-center"
+>
+  <h2 class="text-3xl font-bold mb-2 text-gray-900 dark:text-white">
+    Contact me
+  </h2>
+  <p class="text-gray-500 dark:text-gray-400 mb-8">
+    Have a project in mind or just want to say hi? Drop me an email.
+  </p>
+
+  <button
+    id="copy-email"
+    aria-label="Copy email address to clipboard"
+    class="group flex items-center gap-3 border border-gray-200 dark:border-[#1F2937] bg-white dark:bg-[#111827] rounded-xl px-5 py-4 hover:border-blue-500 transition-colors cursor-pointer"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1.4em"
+      height="1.4em"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      class="text-blue-500 shrink-0"
+    >
+      <path
+        fill="currentColor"
+        d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5l-8-5V6l8 5l8-5v2z"
+      ></path>
+    </svg>
+    <span class="text-gray-700 dark:text-gray-200 font-medium"
+      >nunezn0808@gmail.com</span
+    >
+    <span
+      id="copy-icon"
+      class="ml-2 text-gray-400 dark:text-gray-500 group-hover:text-blue-500 transition-colors"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="1.2em"
+        height="1.2em"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path
+          fill="currentColor"
+          d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"
+        ></path>
+      </svg>
+    </span>
+    <span id="copy-feedback" class="ml-1 text-sm text-green-500 hidden"
+      >Copied!</span
+    >
+  </button>
+</section>
+
+<script>
+  const btn = document.getElementById("copy-email");
+  const feedback = document.getElementById("copy-feedback");
+  const icon = document.getElementById("copy-icon");
+
+  btn?.addEventListener("click", () => {
+    navigator.clipboard.writeText("nunezn0808@gmail.com").then(() => {
+      if (feedback && icon) {
+        icon.classList.add("hidden");
+        feedback.classList.remove("hidden");
+        setTimeout(() => {
+          feedback.classList.add("hidden");
+          icon.classList.remove("hidden");
+        }, 2000);
+      }
+    });
+  });
+</script>
