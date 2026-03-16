@@ -27,7 +27,7 @@ const ExperienceEducation: React.FC<ExperienceEducationProps> = ({
   return (
     <section
       id="experience"
-      className="w-full max-w-6xl mx-auto dark:bg-gray-900 bg-white border border-gray-300 dark:border-[#1F2937] shadow-2xs rounded-lg p-8"
+      className="w-full max-w-6xl mx-auto dark:bg-gray-900 bg-white border border-gray-300 dark:border-[#1F2937] shadow-2xs rounded-lg p-8 scroll-mt-16"
     >
       <Tabs defaultValue="experience" className="w-full">
         <TabsList className="grid grid-cols-2 w-full rounded-md mb-2 bg-gray-100 dark:bg-[#1F2937]">
