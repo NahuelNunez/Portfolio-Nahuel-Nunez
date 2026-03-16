@@ -1,8 +1,12 @@
+---
+import ThemeToggle from "./ThemeToggle.tsx";
+---
+
 <header
   class="sticky top-0 z-50 mx-auto flex w-full h-15 dark:bg-[#030712]/50 bg-white/80 text-white justify-between backdrop-blur-2xl"
 >
   <div
-    class="flex w-full justify-between items-center px-4 sm:px-8 md:px-16 lg:px-25"
+    class="flex w-full justify-between items-center px-4 sm:px-8 md:px-16 lg:px-20"
   >
     <!-- Desktop nav -->
     <ul class="hidden sm:flex justify-center items-center gap-5">
@@ -68,34 +72,7 @@
     </button>
 
     <div class="flex items-center gap-2">
-      <button
-        id="theme-toggle"
-        type="button"
-        aria-label="Toggle theme"
-        class="cursor-pointer rounded-lg py-2 px-2 text-slate-700 transition-colors hover:bg-slate-200 dark:text-yellow-400 dark:hover:bg-[#1F2937]"
-      >
-        <svg
-          class="block dark:hidden"
-          xmlns="http://www.w3.org/2000/svg"
-          width="1.2em"
-          height="1.2em"
-          viewBox="0 0 24 24"
-        >
-          <path
-            d="M21 12.79A9 9 0 1 1 11.21 3A7 7 0 0 0 21 12.79z"
-            fill="currentColor"></path>
-        </svg>
-        <svg
-          class="hidden dark:block"
-          xmlns="http://www.w3.org/2000/svg"
-          width="1.2em"
-          height="1.2em"
-          viewBox="0 0 24 24"
-          ><path
-            d="M6.995 12c0 2.761 2.246 5.007 5.007 5.007s5.007-2.246 5.007-5.007s-2.246-5.007-5.007-5.007S6.995 9.239 6.995 12zM11 19h2v3h-2zm0-17h2v3h-2zm-9 9h3v2H2zm17 0h3v2h-3zM5.637 19.778l-1.414-1.414l2.121-2.121l1.414 1.414zM16.242 6.344l2.122-2.122l1.414 1.414l-2.122 2.122zM6.344 7.759L4.223 5.637l1.415-1.414l2.12 2.122zm13.434 10.605l-1.414 1.414l-2.122-2.122l1.414-1.414z"
-            fill="currentColor"></path></svg
-        ></button
-      >
+      <ThemeToggle client:only="react" />
     </div>
   </div>
 
@@ -146,45 +123,4 @@
       menuToggle?.setAttribute("aria-expanded", "false");
     });
   });
-
-  // Theme toggle
-  const button = document.getElementById("theme-toggle");
-  const root = document.documentElement;
-
-  const syncButtonState = (isDark: any) => {
-    if (button instanceof HTMLButtonElement) {
-      button.setAttribute("aria-pressed", String(isDark));
-    }
-  };
-
-  const applyTheme = (theme: any) => {
-    const isDark = theme === "dark";
-
-    // Disable all transitions while switching theme to prevent visible delay
-    const style = document.createElement("style");
-    style.textContent =
-      "*, *::before, *::after { transition: none !important; }";
-    document.head.appendChild(style);
-
-    root.classList.toggle("dark", isDark);
-    localStorage.setItem("theme", theme);
-    syncButtonState(isDark);
-
-    // Re-enable transitions on next frame after the repaint
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        document.head.removeChild(style);
-      });
-    });
-  };
-
-  syncButtonState(root.classList.contains("dark"));
-
-  if (button instanceof HTMLButtonElement) {
-    button.addEventListener("click", () => {
-      const nextTheme = root.classList.contains("dark") ? "light" : "dark";
-
-      applyTheme(nextTheme);
-    });
-  }
 </script>

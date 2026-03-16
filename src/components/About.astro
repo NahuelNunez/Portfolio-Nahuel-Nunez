@@ -2,6 +2,7 @@
 import Image from "astro/components/Image.astro";
 
 import photo1 from "/src/images/photo1.jpeg";
+import { Button } from "@/components/ui/button";
 ---
 
 <div
@@ -91,23 +92,25 @@ import photo1 from "/src/images/photo1.jpeg";
             >
           </a>
         </li>
-        <a
-          href="/resume.pdf"
-          target="_blank"
-          class="border dark:border-[#1F2937] border-gray-300 cursor-pointer transition-all rounded-lg flex justify-center items-center gap-2 p-2 dark:hover:bg-[#1F2937] hover:bg-gray-300"
-          >Resume <svg
-            class="text-black dark:text-white"
-            xmlns="http://www.w3.org/2000/svg"
-            width="1.5em"
-            height="1.5em"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            ><path
-              fill="currentColor"
-              d="m12 16l-5-5l1.4-1.45l2.6 2.6V4h2v8.15l2.6-2.6L17 11zm-6 4q-.825 0-1.412-.587T4 18v-3h2v3h12v-3h2v3q0 .825-.587 1.413T18 20z"
-            ></path></svg
-          ></a
-        >
+        <Button variant="outline" asChild>
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            class="border dark:border-[#1F2937] border-gray-300 cursor-pointer transition-all rounded-lg flex justify-center items-center gap-2 p-2 dark:hover:bg-[#1F2937] hover:bg-gray-300"
+            >Resume <svg
+              class="text-black dark:text-white"
+              xmlns="http://www.w3.org/2000/svg"
+              width="1.5em"
+              height="1.5em"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              ><path
+                fill="currentColor"
+                d="m12 16l-5-5l1.4-1.45l2.6 2.6V4h2v8.15l2.6-2.6L17 11zm-6 4q-.825 0-1.412-.587T4 18v-3h2v3h12v-3h2v3q0 .825-.587 1.413T18 20z"
+              ></path></svg
+            ></a
+          >
+        </Button>
       </ul>
     </div>
   </div>

@@ -1,6 +1,7 @@
 import React from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "./ui/tabs";
 import Image from "astro/components/Image.astro";
+import { Button } from "./ui/button";
 
 interface Achievement {
   id: number;
@@ -29,16 +30,20 @@ const ExperienceEducation: React.FC<ExperienceEducationProps> = ({
       className="w-full max-w-6xl mx-auto dark:bg-gray-900 bg-white border border-gray-300 dark:border-[#1F2937] shadow-2xs rounded-lg p-8"
     >
       <Tabs defaultValue="experience" className="w-full">
-        <div className="flex justify-center mb-8">
-          <TabsList className="grid grid-cols-2 w-full">
-            <TabsTrigger className="cursor-pointer" value="experience">
-              Experience
-            </TabsTrigger>
-            <TabsTrigger className="cursor-pointer" value="education">
-              Education
-            </TabsTrigger>
-          </TabsList>
-        </div>
+        <TabsList className="grid grid-cols-2 w-full rounded-md mb-2 bg-gray-100 dark:bg-[#1F2937]">
+          <TabsTrigger
+            className="cursor-pointer rounded-md  shadow-2xl dark:data-[state=active]:bg-[#030712]"
+            value="experience"
+          >
+            Experience
+          </TabsTrigger>
+          <TabsTrigger
+            className="cursor-pointer rounded-md   shadow-2xl dark:data-[state=active]:bg-[#030712]"
+            value="education"
+          >
+            Education
+          </TabsTrigger>
+        </TabsList>
 
         <TabsContent
           value="experience"
@@ -61,7 +66,7 @@ const ExperienceEducation: React.FC<ExperienceEducationProps> = ({
                       <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-1">
                         {job.company}
                       </h3>
-                      <p className="text-gray-500 dark:text-gray-400 font-medium">
+                      <p className="text-gray-900 font-semibold dark:text-gray-400 ">
                         {job.role}
                       </p>
                     </div>
@@ -129,7 +134,7 @@ const ExperienceEducation: React.FC<ExperienceEducationProps> = ({
                         <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-1">
                           {edu.institution}
                         </h3>
-                        <p className="text-gray-500 dark:text-gray-400 font-medium">
+                        <p className="text-gray-900 dark:text-gray-400 font-medium">
                           {edu.degree}
                         </p>
                       </div>
@@ -138,31 +143,34 @@ const ExperienceEducation: React.FC<ExperienceEducationProps> = ({
                       </span>
                     </div>
                   </div>
-                  <a
-                    className="bg-gray-100 dark:bg-white px-3 py-1 hover:bg-gray-300 dark:hover:bg-gray-300 transition-all rounded-lg text-sm text-gray-800 dark:text-black flex items-center gap-2"
-                    href="https://front-end-ecommerce-chelitas.vercel.app/"
-                    target="_BLANK"
-                  >
-                    <svg
-                      className=""
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="1.2em"
-                      height="1.2em"
-                      viewBox="0 0 24 24"
+
+                  <Button asChild>
+                    <a
+                      className="bg-gray-100 dark:bg-white px-3 py-1 hover:bg-gray-300 dark:hover:bg-gray-300 transition-all rounded-lg text-sm text-gray-800 dark:text-black flex items-center gap-2"
+                      href="https://front-end-ecommerce-chelitas.vercel.app/"
+                      target="_BLANK"
                     >
-                      <g
-                        fill="none"
-                        stroke="currentColor"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
+                      <svg
+                        className=""
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="1.2em"
+                        height="1.2em"
+                        viewBox="0 0 24 24"
                       >
-                        <path d="M20.5 9.035a9.004 9.004 0 0 0-17 0m17 0c.324.928.5 1.926.5 2.965a9 9 0 0 1-.5 2.966m0-5.931h-17m0 0A9 9 0 0 0 3 12a9 9 0 0 0 .5 2.966m0 0a9.004 9.004 0 0 0 17 0m-17 0h17" />
-                        <path d="M12 21c4.97-4.97 4.97-13.03 0-18c-4.97 4.97-4.97 13.03 0 18" />
-                      </g>
-                    </svg>{" "}
-                    <span className="text-[12px]">Final Year Project</span>
-                  </a>
+                        <g
+                          fill="none"
+                          stroke="currentColor"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                        >
+                          <path d="M20.5 9.035a9.004 9.004 0 0 0-17 0m17 0c.324.928.5 1.926.5 2.965a9 9 0 0 1-.5 2.966m0-5.931h-17m0 0A9 9 0 0 0 3 12a9 9 0 0 0 .5 2.966m0 0a9.004 9.004 0 0 0 17 0m-17 0h17" />
+                          <path d="M12 21c4.97-4.97 4.97-13.03 0-18c-4.97 4.97-4.97 13.03 0 18" />
+                        </g>
+                      </svg>{" "}
+                      <span className="text-[12px]">Final Year Project</span>
+                    </a>
+                  </Button>
                 </div>
               </div>
             </div>

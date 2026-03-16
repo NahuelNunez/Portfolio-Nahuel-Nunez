@@ -2,6 +2,16 @@
 import Image from "astro/components/Image.astro";
 import ecommerce from "../images/ecommerce-website.png";
 import videoJobs from "../images/register-videoJobs.png";
+import { Badge } from "@/components/ui/badge";
+import {
+  Card,
+  CardAction,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Button } from "./ui/button";
 
 const projects = [
   {
@@ -52,11 +62,11 @@ const projects = [
   <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
     {
       projects.map((project) => (
-        <article class="flex flex-col bg-white border border-gray-300 rounded-2xl dark:hover:border-blue-500 p-6 gap-4 shadow-2xs transition-colors dark:bg-[#111827] dark:border-[#1F2937]">
+        <Card className="flex flex-col bg-white border border-gray-300 rounded-2xl dark:hover:border-blue-500 p-6 gap-4 shadow-2xs transition-colors dark:bg-[#111827] dark:border-[#1F2937]">
           {/* Title */}
-          <h3 class="text-xl font-semibold text-gray-900 dark:text-white">
+          <CardTitle className="text-xl font-semibold text-gray-900 dark:text-white">
             {project.title}
-          </h3>
+          </CardTitle>
           <a
             href={project.screenshot.src}
             target="_blank"
@@ -66,7 +76,7 @@ const projects = [
             <Image
               alt={project.title}
               src={project.screenshot}
-              class="object-cover rounded-lg scale-90 hover:scale-100 ease-in-out transition duration-700 cursor-pointer"
+              class="object-cover rounded-lg h-full  scale-90 hover:scale-100 ease-in-out transition duration-700 cursor-pointer"
             />
           </a>
           {/* Description */}
@@ -75,48 +85,20 @@ const projects = [
           </p>
 
           {/* Stack */}
-          <div class="flex flex-wrap gap-2">
+          <CardFooter className="flex flex-wrap gap-2">
             {project.stack.map((tech) => (
-              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs border border-gray-300 dark:bg-gray-800 dark:text-white dark:border-gray-700">
-                {tech}
-              </span>
+              <Badge variant="outline">{tech}</Badge>
             ))}
-          </div>
+          </CardFooter>
 
           {/* Links */}
           <div class="flex items-center gap-4 mt-2">
-            <a
-              href={project.github}
-              target="_blank"
-              aria-label={`${project.title} GitHub repository`}
-              class="flex items-center gap-2 text-gray-500 hover:text-gray-900 transition-colors text-sm dark:text-gray-300 dark:hover:text-white"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="1.25em"
-                height="1.25em"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <g
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="1.5"
-                >
-                  <path d="M3.5 15.668q.675.081 1 .618c.326.537 1.537 2.526 2.913 2.526H9.5m5.672-3.513q.823 1.078.823 1.936V21m-5.625-5.609q-.87.954-.869 1.813V21" />
-                  <path d="M15.172 15.299c1.202-.25 2.293-.682 3.14-1.316c1.448-1.084 2.188-2.758 2.188-4.411c0-1.16-.44-2.243-1.204-3.16c-.425-.511.819-3.872-.286-3.359c-1.105.514-2.725 1.198-3.574.947c-.909-.268-1.9-.416-2.936-.416c-.9 0-1.766.111-2.574.317c-1.174.298-2.296-.363-3.426-.848c-1.13-.484-.513 3.008-.849 3.422C4.921 7.38 4.5 8.44 4.5 9.572c0 1.653.895 3.327 2.343 4.41c.965.722 2.174 1.183 3.527 1.41" />
-                </g>
-              </svg>
-              GitHub
-            </a>
-            {project.demo && (
+            <Button variant="outline" asChild>
               <a
-                href={project.demo}
+                href={project.github}
                 target="_blank"
-                aria-label={`${project.title} Website`}
-                class="flex items-center gap-2 text-gray-500 hover:text-gray-900 transition-colors text-sm dark:text-gray-300 dark:hover:text-white"
+                aria-label={`${project.title} GitHub repository`}
+                class="flex items-center gap-2 text-white hover:bg-[#030712]/70  bg-[#030712] p-2 rounded-full transition-colors text-sm dark:text-black dark:hover:bg-gray-300 dark:bg-white"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -125,20 +107,50 @@ const projects = [
                   viewBox="0 0 24 24"
                   aria-hidden="true"
                 >
-                  <path
+                  <g
                     fill="none"
                     stroke="currentColor"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     stroke-width="1.5"
-                    d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
-                  />
+                  >
+                    <path d="M3.5 15.668q.675.081 1 .618c.326.537 1.537 2.526 2.913 2.526H9.5m5.672-3.513q.823 1.078.823 1.936V21m-5.625-5.609q-.87.954-.869 1.813V21" />
+                    <path d="M15.172 15.299c1.202-.25 2.293-.682 3.14-1.316c1.448-1.084 2.188-2.758 2.188-4.411c0-1.16-.44-2.243-1.204-3.16c-.425-.511.819-3.872-.286-3.359c-1.105.514-2.725 1.198-3.574.947c-.909-.268-1.9-.416-2.936-.416c-.9 0-1.766.111-2.574.317c-1.174.298-2.296-.363-3.426-.848c-1.13-.484-.513 3.008-.849 3.422C4.921 7.38 4.5 8.44 4.5 9.572c0 1.653.895 3.327 2.343 4.41c.965.722 2.174 1.183 3.527 1.41" />
+                  </g>
                 </svg>
-                Website
+                GitHub
               </a>
+            </Button>
+            {project.demo && (
+              <Button variant="outline" asChild>
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  aria-label={`${project.title} Website`}
+                  class="flex items-center gap-2 text-white hover:bg-[#030712]/70  bg-[#030712] p-2 rounded-full transition-colors text-sm dark:text-black dark:hover:bg-gray-300 dark:bg-white"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="1.25em"
+                    height="1.25em"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
+                    />
+                  </svg>
+                  Website
+                </a>
+              </Button>
             )}
           </div>
-        </article>
+        </Card>
       ))
     }
   </div>
